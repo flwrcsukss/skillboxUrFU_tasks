@@ -1,0 +1,56 @@
+#inputName {
+    width: 15em;
+    height: 2em;
+    border-radius: 10px;
+}
+
+#colorselect {
+    width: 15em;
+    height: 2em;
+    border-radius: 10px;
+}
+
+#maindiv {
+    width: 50em;
+    height: 35em;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20px;
+    background-color: rgb(137, 177, 211);
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+h1 {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#card {
+    width: 22em;
+    height: 12em;
+    padding: 10px;
+    border-radius: 30px;
+    background-color: brown;
+
+    position: relative;
+
+    display: flex;
+
+}
+
+#chip {
+    position: absolute;
+    left: 60px;
+    top: 70px;
+    right: auto;
+    border-radius: 15px;
+    background-color: rgb(119, 39, 39);
+    width: 3em;
+    height: 2em;
+}

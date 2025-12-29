@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Форма опроса</h1>
+        <div class="form-group">
+            <label for="name">Имя пользователя:</label>
+            <input type="text" id="name" name="name" placeholder="Введите ваше имя">
+            <div class="error" id="nameError"></div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com">
+            <div class="error" id="emailError"></div>
+        </div>
+
+
+        <div class="form-group">
+            <label>Пол:</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="gender" value="male" id="male">
+                    Мужской
+                </label>
+                <label>
+                    <input type="radio" name="gender" value="female" id="female">
+                    Женский
+                </label>
+            </div>
+            <div class="error" id="genderError"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="rating">
+                Оценка сервиса: <span id="ratingValue"></span>
+            </label>
+            <input type="range" id="rating" name="rating" min="1" max="10" value="5">
+        </div>
+
+        <div class="form-group">
+            <label>Интересы:</label>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="interests" value="Спорт">
+                    Спорт
+                </label>
+                <label>
+                    <input type="checkbox" name="interests" value="Музыка">
+                    Музыка
+                </label>
+                <label>
+                    <input type="checkbox" name="interests" value="Путешествия">
+                    Путешествия
+                </label>
+                <label>
+                    <input type="checkbox" name="interests" value="Кино">
+                    Кино
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="comments">Дополнительные комментарии:</label>
+            <textarea id="comments" name="comments" rows="4" placeholder="Ваши комментарии..."></textarea>
+        </div>
+
+        <button id="submitBtn">Отправить</button>
+        
+        <div id="result">
+            <h2>Данные пользователя:</h2>
+            <div id="userData"></div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .network-error {
+            background-color: #f44336;
+        }
+        
+        .slow-connection {
+            background-color: #ff9800;
+        }
+        
+        .ok {
+            background-color: #4CAF50;
+        }
+        
+        .form-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        h2 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        input {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            margin: 0 auto;
+            height: 50%;
+            width: 100%;
+            background-color: rgb(41, 174, 34);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <p>Ваше имя</p>
+        <input type="text" placeholder="Введите ваше имя">
+        
+        <p>Эл.почта</p>
+        <input type="email" placeholder="Введите вашу почту">
+
+        <button>Войти</button>
+    </div>
+    
+    <div id="networkNotification" class="notification network-error">Неполадки с сетью</div>
+    <div id="slowNotification" class="notification slow-connection">Медленное соединение</div>
+    <div id="okNotification" class="notification ok">Соединение в порядке</div>
+
+    <script src="index.js"></script>
+</body>
+</html>

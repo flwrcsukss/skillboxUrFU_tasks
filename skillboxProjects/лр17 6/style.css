@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { 
+    font-family: Arial, sans-serif; 
+    background: #f0f2f5; 
+    padding: 20px; 
+}
+.container {
+    max-width: 900px; margin: 0 auto; 
+    background: white; 
+    border-radius: 10px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+    overflow: hidden; 
+}
+.preloader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(255,255,255,0.9); 
+    display: flex; align-items: center; justify-content: center; z-index: 1000; 
+}
+.preloader.hidden { display: none; }
+.spinner {
+    width: 40px; height: 40px; 
+    border: 4px solid #eee; border-top: 4px solid #28a745; 
+    border-radius: 50%; animation: spin 1s linear infinite; 
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.page { padding: 30px; display: none; }
+.page.active { display: block; }
+h1 { color: #333; margin-bottom: 25px; text-align: center; }
+
+.btn {
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px;
+}
+
+.btnDanger { 
+    background: #dc3545; 
+    padding: 8px 15px; 
+    font-size: 14px; 
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+}
+th, td { 
+    padding: 12px; 
+    text-align: left; 
+    border-bottom: 1px solid #ddd; 
+}
+th { 
+    background: #000000; 
+    color: white; 
+    cursor: pointer; 
+    font-weight: bold;
+}
+th.sortAsc::after {
+    content: ' ▲';
+    font-size: 12px;
+}
+th.sortDesc::after {
+    content: ' ▼';
+    font-size: 12px;
+}
+.formGroup { margin-bottom: 20px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    font-size: 16px; 
+}
+input:focus { 
+    border-color: #28a745; 
+    outline: none; 
+}
+.error { border-color: #dc3545 !important; }
+.errorText { 
+    color: #dc3545; 
+    font-size: 14px; 
+    margin-top: 5px; 
+    display: none; 
+}
+.empty { 
+    text-align: center; 
+    padding: 40px; 
+    color: #666; 
+}

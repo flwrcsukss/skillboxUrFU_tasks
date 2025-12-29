@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Всплывающее окно</title>
+        <style>
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                display: none;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .popup {
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                text-align: center;
+                width: 300px;
+            }
+
+            .popup-icon {
+                font-size: 50px;
+                margin: 10px 0;
+            }
+
+            button {
+                background: rgb(52, 172, 52);
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                margin-top: 15px;
+            }
+
+            button:hover {
+                background: #45a049;
+            }
+        </style>
+    </head>
+
+<body>
+    <p>Страница загружена. Окно появится через 3 секунды...</p>
+
+    <div id="overlay" class="overlay">
+        <div class="popup">
+            <div class="popup-icon" id="icon">🎁</div>
+            <h2 id="title">Заголовок подарка</h2>
+            <button id="closeBtn">Отлично!</button>
+        </div>
+    </div>
+
+    <script>
+        const giftArr = [
+            {
+                title: "Скидка 20% на первую покупку в нашем магазине!",
+                icon: "/img/discount.svg"
+            },
+            {
+                title: "Скидка 10% на всё!",
+                icon: "/img/discount_2.svg"
+            },
+            {
+                title: "Подарок при первой покупке в нашем магазине!",
+                icon: "/img/gift.svg"
+            },
+            {
+                title: "Бесплатная доставка для вас!",
+                icon: "/img/delivery.svg"
+            },
+            {
+                title: "Сегодня день больших скидок!",
+                icon: "/img/discount_3.svg"
+            }
+        ]
+
+        function getRandomGift() {
+            const randomIndex = Math.floor(Math.random() * giftArr.length);
+            return giftArr[randomIndex];
+        }
+
+        function showPopup() {
+            const gift = getRandomGift();
+
+            document.getElementById('icon').textContent = gift.icon;
+            document.getElementById('title').textContent = gift.title;
+
+            document.getElementById('overlay').style.display = 'flex';
+        }
+
+        document.getElementById('closeBtn').onclick = function () {
+            document.getElementById('overlay').style.display = 'none';
+        };
+
+        document.getElementById('overlay').onclick = function (event) {
+            if (event.target === this) {
+                this.style.display = 'none';
+            }
+        };
+
+        setTimeout(showPopup, 3000);
+    </script>
+</body>
+
+</html>

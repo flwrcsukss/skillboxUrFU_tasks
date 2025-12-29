@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .image-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid black;
+        }
+        .image-row img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid black;
+        }
+        .loading {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Кошки и собаки</h1>
+    <div id="loading" class="loading">Загружаем изображения...</div>
+    <div id="images-container"></div>
+
+    <script>
+        function getRandomDelay() {
+            return Math.random() * 3000 + 2000;
+        }
+
+        function fetchCatImages() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const catImages = [
+                        'https://as2.ftcdn.net/v2/jpg/01/30/09/95/1000_F_130099589_QtWyHztCfck0ffVyMknNTRVwToPnzCyF.jpg',
+                        'https://as1.ftcdn.net/v2/jpg/02/20/75/74/1000_F_220757428_lMzj1gZ7RkomNqUDQrPBbH4baALlx56Y.jpg',
+                        'https://as2.ftcdn.net/v2/jpg/01/08/05/57/1000_F_108055786_AuojeROYyYXH3Ss81uBmYMbSda7omjsm.jpg',
+                        'https://as1.ftcdn.net/v2/jpg/07/20/13/04/1000_F_720130498_tWp0t8VPiGslsyb247tFyZiQSPrfBYUK.webp'
+                    ];
+                    resolve(catImages);
+                }, getRandomDelay());
+            });
+        }
+
+        function fetchDogImages() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const dogImages = [
+                        'https://as1.ftcdn.net/v2/jpg/02/68/21/24/1000_F_268212419_ZBJvlgVezhjziaP9aynnMGMLOvjUgNG5.jpg',
+                        'https://as2.ftcdn.net/v2/jpg/02/23/98/71/1000_F_223987142_qIwu0QqtUMbdmi0jF4xSkOSOr2RykPyQ.jpg',
+                        'https://as1.ftcdn.net/v2/jpg/01/24/28/08/1000_F_124280894_zEzsFQ2E7g85Ad6pm7eVxJBuyqTZPjWF.jpg',
+                        'https://as1.ftcdn.net/v2/jpg/02/66/92/16/1000_F_266921676_CmyewDnYcPKYdJvNVvqIxxty7jlMSOOU.jpg'
+                    ];
+                    resolve(dogImages);
+                }, getRandomDelay());
+            });
+        }
+
+        function createImageRow(title, images) {
+            const container = document.getElementById('images-container');
+            const row = document.createElement('div');
+            row.className = 'image-row';
+            
+            row.innerHTML = `
+                <h3 style="margin-right: 15px; color: #333;">${title}</h3>
+                ${images.map(img => `<img src="${img}" alt="Изображение">`).join('')}
+            `;
+            
+            container.appendChild(row);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchCatImages()
+                .then(images => {
+                    createImageRow('Кошки', images);
+                    hideLoading();
+                })
+                .catch(error => {
+                    console.error('Ошибка загрузки кошек:', error);
+                });
+
+            fetchDogImages()
+                .then(images => {
+                    createImageRow('Собаки', images);
+                    hideLoading();
+                })
+                .catch(error => {
+                    console.error('Ошибка загрузки собак:', error);
+                });
+        });
+
+        function hideLoading() {
+            const loading = document.getElementById('loading');
+            const container = document.getElementById('images-container');
+            
+            if (container.children.length > 0) {
+                loading.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

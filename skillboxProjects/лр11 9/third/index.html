@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="maindiv">
+        <h1>Дизайнер банковской карты</h1>
+        <div>
+            <label for="text">Владелец карты:</label>
+            <input type="text" id="inputName">
+        </div>
+
+        <div>
+            <label for="select">Цвет карты: </label>
+            <select name="colors" id="colorselect">
+            <option value="red">Красный</option>
+            <option value="blue">Синий</option>
+            <option value="green">Зеленый</option>
+        </select>
+        </div>
+
+
+        <div id="card">
+            <div style="position: absolute; background-color: rgb(172, 63, 63);border-radius: 20em; width: 2em; height: 2em; top: 10px; left: 10px;" id="circle"></div>
+            <div style="position: absolute; background-color: rgb(172, 63, 63);border-radius: 20em; width: 2em; height: 2em; top: 10px; right: 10px;" id="circle"></div>
+            <div style="position: absolute; background-color: rgb(172, 63, 63);border-radius: 20em; width: 2em; height: 2em; top: 170px; left: 10px;" id="circle"></div>
+            <div style="position: absolute; background-color: rgb(172, 63, 63);border-radius: 20em; width: 2em; height: 2em; top: 170px; right: 10px;" id="circle"></div>
+            <div id="chip"></div>
+            <span style="position: absolute; border-radius: 20em; bottom: 90px; left: 90px; padding: 0px; margin: 0px;">XXXX-XXXX-XXXX-XXXX</span>
+            <p style="position: absolute; left: 5em; bottom: 2em; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; font-size: 10;" id="cardName"></p>
+            <p style="position: absolute; left: 2em; bottom: 2em;"></p>
+        </div>
+
+        <script src="index.js"></script>
+
+    </div>
+</body>
+
+</html>

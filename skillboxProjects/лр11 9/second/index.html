@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Калькулятор стоимости доставки</h1>
+    <div>
+        <label for="product">Название товара:</label>
+        <input type="text" id="product">
+    </div>
+
+    <div>
+        <label for="weight">Вес товара (кг):</label>
+        <input type="number" id="weight" min="0">
+    </div>
+
+    <div>
+        <label for="distance">Расстояник доставки (км):</label>
+        <input type="number" id="distance" min="0">
+    </div>
+
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>Название товара</th>
+                <th>Вес (кг)</th>
+                <th>Расстояние (км)</th>
+                <th>Стоимость доставки</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            
+        </tbody>
+    </table>
+    
+    <input type="button" value="Добавить товар" id="addButton">
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>

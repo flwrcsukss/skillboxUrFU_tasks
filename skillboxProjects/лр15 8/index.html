@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #mainDiv {
+            margin: 2em 4em;
+            padding: 20px;
+
+            border-radius: 5px;
+            background-color: lightgray;
+        }
+
+        #mainTable {
+            margin: 0 auto;
+            padding: 10px;
+
+            border-radius: 15px;
+        }
+
+        th {
+            padding: 1.5em 5em;
+            background-color: rgb(60, 60, 60);
+            color: white;
+            border: 3px solid black;
+            margin: 1em;
+        }
+
+        td {
+            padding: 1em;
+            background-color: lightgray;
+        }
+
+        .filter-section {
+            margin: 1em 2em;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-direction: row;
+            padding: 1em;
+            justify-content: space-between;
+            border-radius: 5px;
+            background-color: lightgray;
+            margin: 2em;
+        }
+
+        .delete-btn {
+            width: 100%;
+            color: white;
+            background-color: rgb(215, 43, 43);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mainDiv">
+        <p>Название:</p>
+        <input type="text" id="filmName" style="width: 100%;">
+        <div class="error-message" id="filmNameError"></div>
+
+        <p>Жанр:</p>
+        <input type="text" id="filmGenre" style="width: 100%;">
+        <div class="error-message" id="filmGenreError"></div>
+
+        <p>Год:</p>
+        <input type="number" id="filmYear" style="width: 100%;">
+        <div class="error-message" id="filmYearError"></div>
+        <br>
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="isWatched">
+            <p>Успели посмотреть?</p>
+        </div>
+        <div>
+            <button id="addFilm" style="width: 100%; color: white; background-color: rgb(60, 60, 60); margin-bottom: 1em;">Добавить</button>
+        </div>
+    </div>
+
+    <div class="filter-section">
+        <div class="filter-row">
+            <div class="filter-group">
+                <input type="text" id="filterSearch" placeholder="Название фильма" style="width: 200%; height: 3em;">
+            </div>
+
+            <div class="filter-group">
+                <input type="text" id="filterGenre" placeholder="Жанр" style="width: 200%; height: 3em;">
+            </div>
+
+            <div class="filter-group">
+                <input type="number" id="filterYear" placeholder="Год релиза" style="width: 200%; height: 3em;">
+            </div>
+
+            <div class="filter-group">
+                <select id="filterWatched">
+                    <option value="">Все</option>
+                    <option value="true">Просмотрено</option>
+                    <option value="false">Не просмотрено</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions-row">
+            <button id="deleteAllFilms" style="width: 90%; margin: 1em 5em; background-color: rgb(215, 43, 43);">Удалить все фильмы</button>
+        </div>
+
+
+    </div>
+
+    <table id="mainTable">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>Успели посмотреть?</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody id="bodyMain">
+        </tbody>
+    </table>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

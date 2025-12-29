@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Список доставок v2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    h1 { color: #2c3e50; }
+    
+    .delivery-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 15px;
+      transition: transform 0.2s;
+      position: relative;
+      width: 280px;
+      background: #f9f9f9;
+    }
+
+    .delivery-card.delivery { 
+      border: 1px solid rgb(68, 128, 216); 
+      background-color: rgb(191, 236, 255);
+    }
+    .delivery-card.delivered { 
+      border: 1px solid rgb(79, 145, 79); 
+      background-color: rgb(206, 238, 199);
+    }
+    .delivery-card.canceled { 
+      border: 1px solid brown; 
+      background-color: rgb(248, 210, 210);
+    }
+    
+    .delivery-card h3 {
+      margin: 0 0 12px 0;
+      color: rgb(44, 62, 80);
+      font-size: 1.3em;
+    }
+    .delivery-card p {
+      margin: 8px 0;
+      color: rgb(52, 73, 94);
+      font-size: 1em;
+    }
+    .distance {
+      font-weight: bold;
+      color: rgb(39, 174, 96);
+    }
+    
+    .edit-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgb(52, 152, 219);
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+    
+    #deliveries {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .modal-content {
+      background: white;
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      position: relative;
+    }
+    .close { 
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .save-btn {
+        background: #27ae60; color: white;
+    }
+    .cancel-btn {
+        background: #95a5a6; color: white;
+    }
+    .cancel-btn:hover {
+        background: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+  <h1>Список доставок</h1>
+  <div id="deliveries"></div>
+
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Редактировать доставку</h3>
+      <form id="editForm">
+        <div class="form-group">
+          <label>Имя:</label>
+          <input type="text" id="nameInput" required>
+        </div>
+        <div class="form-group">
+          <label>Адрес:</label>
+          <input type="text" id="addressInput" required>
+        </div>
+        <div class="form-group">
+          <label>Расстояние (км):</label>
+          <input type="number" id="distanceInput" min="0" step="0.1" required>
+        </div>
+        <div class="form-group">
+          <label>Статус:</label>
+          <select id="statusInput" required>
+            <option value="delivery">Доставляется</option>
+            <option value="delivered">Доставлен</option>
+            <option value="canceled">Отменён</option>
+          </select>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="cancel-btn" onclick="closeModal()">Отмена</button>
+          <button type="submit" class="save-btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    class Delivery {
+      constructor(name, address, distance) {
+        this._name = name;
+        this._address = address;
+        this._distance = distance;
+        this._element = null;
+      }
+
+      get name() { return this._name; }
+      get address() { return this._address; }
+      get distance() { return this._distance; }
+
+      set name(value) { 
+        this._name = value; 
+        this.updateDisplay(); 
+      }
+      set address(value) { 
+        this._address = value; 
+        this.updateDisplay(); 
+      }
+      set distance(value) { 
+        this._distance = value; 
+        this.updateDisplay(); 
+      }
+
+      createElement() {
+        this._element = document.createElement('div');
+        this._element.className = 'delivery-card';
+        this.updateDisplay();
+        return this._element;
+      }
+
+      updateDisplay() {
+        if (!this._element) return;
+        this._element.innerHTML = `
+          <h3>${this._name}</h3>
+          <p>📍 ${this._address}</p>
+          <p class="distance">📏 ${this._distance} км</p>
+        `;
+      }
+    }
+
+    class EditDelivery extends Delivery {
+      constructor(name, address, distance, status = 'delivery') {
+        super(name, address, distance);
+        this._status = status;
+      }
+
+      get status() { return this._status; }
+      set status(value) { 
+        this._status = value; 
+        this.updateDisplay(); 
+      }
+
+      createElement() {
+        const element = super.createElement();
+        element.classList.add(this._status);
+        
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'edit-btn';
+        editBtn.textContent = 'Изменить';
+        editBtn.onclick = () => this.openEditModal();
+        element.appendChild(editBtn);
+        
+        return element;
+      }
+
+      updateDisplay() {
+        if (!this._element) return;
+        
+        this._element.className = 'delivery-card ' + this._status;
+        
+        this._element.innerHTML = `
+          <h3>${this._name}</h3>
+          <p>📍 ${this._address}</p>
+          <p class="distance">📏 ${this._distance} км</p>
+        `;
+        
+        const editBtn = document.createElement('button');
+        editBtn.className = 'edit-btn';
+        editBtn.textContent = 'Изменить';
+        editBtn.onclick = () => this.openEditModal();
+        this._element.appendChild(editBtn);
+      }
+
+      openEditModal() {
+        document.getElementById('nameInput').value = this._name;
+        document.getElementById('addressInput').value = this._address;
+        document.getElementById('distanceInput').value = this._distance;
+        document.getElementById('statusInput').value = this._status;
+        
+        window.currentDelivery = this;
+        document.getElementById('editModal').style.display = 'block';
+      }
+    }
+
+    const deliveries = [
+      new EditDelivery("Ольга", "ул. Вымыслов, д. 12", 8, "delivery"),
+      new EditDelivery("Дмитрий", "ул. Задачная, д. 7", 3, "delivered"),
+      new EditDelivery("Оля", "ул. Ткачей, д. 43", 11, "canceled"),
+      new EditDelivery("Иван", "ул. Пушкина, д. 5", 6, "delivery"),
+      new EditDelivery("Мария", "пр. Ленина, д. 23", 12, "delivered"),
+      new EditDelivery("Алексей", "ул. Гагарина, д. 18", 2, "canceled")
+    ];
+
+    const container = document.getElementById('deliveries');
+    deliveries.forEach(delivery => {
+      container.appendChild(delivery.createElement());
+    });
+
+    document.getElementById('editForm').onsubmit = function(e) {
+      e.preventDefault();
+      
+      const delivery = window.currentDelivery;
+      delivery.name = document.getElementById('nameInput').value;
+      delivery.address = document.getElementById('addressInput').value;
+      delivery.distance = parseFloat(document.getElementById('distanceInput').value);
+      delivery.status = document.getElementById('statusInput').value;
+      
+      closeModal();
+    };
+
+    function closeModal() {
+      document.getElementById('editModal').style.display = 'none';
+    }
+
+    document.querySelector('.close').onclick = closeModal;
+    window.onclick = function(event) {
+      const modal = document.getElementById('editModal');
+      if (event.target === modal) closeModal();
+    };
+  </script>
+</body>
+</html>

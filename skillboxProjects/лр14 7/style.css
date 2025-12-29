@@ -1,0 +1,22 @@
+#mainDiv {
+    margin: 5em 10em;
+    padding: 20px;
+
+    border-radius: 15px;
+    background-color: rgb(39, 159, 219);
+}
+
+#mainTable {
+    margin: 0 auto;
+    padding: 10px;
+
+    border-radius: 15px;
+}
+
+th {
+    padding: 1.5em 5em;
+}
+
+td {
+    padding: 1em;
+}

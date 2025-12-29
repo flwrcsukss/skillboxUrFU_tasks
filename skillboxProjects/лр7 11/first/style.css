@@ -1,0 +1,15 @@
+#addBook {
+    padding: 12px 24px;
+    border-radius: 10px;
+    background-color: rgb(105, 211, 105);
+    color: white;
+    border: none;    
+}
+
+#search {
+    padding: 12px 24px;
+    border-radius: 10px;
+    background-color: rgb(62, 79, 203);
+    color: white;
+    border: none;
+}

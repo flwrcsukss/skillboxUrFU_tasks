@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 50px;
+            font-family: Arial, sans-serif;
+        }
+        #progress-bar-container {
+            width: 500px;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        #progress-bar {
+            height: 100%;
+            width: 100%;
+            background: #4CAF50;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+    </style>
+</head>
+<body>
+    <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <script>
+        function progress(time) {
+            const progressBar = document.getElementById('progress-bar');
+            
+            const duration = Math.max(time * 1000, 2000);
+            
+            progressBar.style.transform = 'scaleX(0)';
+            
+            setTimeout(() => {
+                progressBar.style.transition = 'transform ' + (duration / 1000) + 's linear';
+                progressBar.style.transform = 'scaleX(1)';
+            }, 50);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            progress(5);
+        });
+    </script>
+</body>
+</html>

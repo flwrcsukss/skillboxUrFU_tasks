@@ -1,0 +1,15 @@
+#addHeight {
+    padding: 12px 24px;
+    border-radius: 10px;
+    background-color: rgb(27, 145, 27);
+    color: white;
+    border: none;    
+}
+
+#filter {
+    padding: 12px 24px;
+    border-radius: 10px;
+    background-color: rgb(217, 126, 40);
+    color: white;
+    border: none;
+}

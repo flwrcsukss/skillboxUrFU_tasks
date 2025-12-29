@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <style>
+    /* body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 20px auto;
+    } */
+    .delivery-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 15px;
+    }
+    .delivery-card h3 {
+      margin: 0 0 12px 0;
+      color: #2c3e50;
+      font-size: 1.3em;
+    }
+    .delivery-card p {
+      margin: 8px 0;
+      color: #34495e;
+      font-size: 1em;
+    }
+    .distance {
+      font-weight: bold;
+      color: #27ae60;
+    }
+    #deliveries {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>Список доставок</h1>
+  <div id="deliveries"></div>
+
+  <script>
+    class Delivery {
+      constructor(name, address, distance) {
+        this._name = name;
+        this._address = address;
+        this._distance = distance;
+        this._element = null;
+      }
+
+      get name() { return this._name; }
+      get address() { return this._address; }
+      get distance() { return this._distance; }
+
+      set name(value) { 
+        this._name = value; 
+        this.updateDisplay(); 
+      }
+      set address(value) { 
+        this._address = value; 
+        this.updateDisplay(); 
+      }
+      set distance(value) { 
+        this._distance = value; 
+        this.updateDisplay(); 
+      }
+
+      createElement() {
+        this._element = document.createElement('div');
+        this._element.className = 'delivery-card';
+        this.updateDisplay();
+        return this._element;
+      }
+
+      updateDisplay() {
+        if (!this._element) return;
+        
+        this._element.innerHTML = `
+          <h3>${this._name}</h3>
+          <p>📍 ${this._address}</p>
+          <p class="distance">📏 ${this._distance} км</p>
+        `;
+      }
+    }
+
+    const deliveries = [
+      new Delivery("Ольга", "ул. Вымыслов, д. 12", 8),
+      new Delivery("Дмитрий", "ул. Задачная, д. 7", 3),
+      new Delivery("Оля", "ул. Ткачей, д. 43", 11),
+    ];
+
+    const container = document.getElementById('deliveries');
+    deliveries.forEach(delivery => {
+      container.appendChild(delivery.createElement());
+    });
+  </script>
+</body>
+</html>

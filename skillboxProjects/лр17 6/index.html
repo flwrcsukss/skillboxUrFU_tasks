@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="preloader" class="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="app" class="container" style="display: none;">
+        <div id="warehousePage" class="page">
+            <h1>Склад</h1>
+            <button id="addButton" class="btn">Добавить запись</button>
+            
+            <table id="warehouseTable">
+                <thead>
+                    <tr>
+                        <th data-sort="name">Название</th>
+                        <th data-sort="shelf">Полка</th>
+                        <th data-sort="weight">Вес</th>
+                        <th data-sort="storageTime">Дата хранения</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div id="addPage" class="page">
+            <h1>Добавить запись</h1>
+            <form id="addForm">
+                <div class="formGroup">
+                    <label>Название *</label>
+                    <input type="text" id="name" required>
+                    <div class="errorText">Минимум 2 символа</div>
+                </div>
+                <div class="formGroup">
+                    <label>Полка *</label>
+                    <input type="text" id="shelf" required>
+                    <div class="errorText">Введите полку</div>
+                </div>
+                <div class="formGroup">
+                    <label>Вес (кг) *</label>
+                    <input type="number" id="weight" step="0.1" min="0.1" required>
+                    <div class="errorText">Минимум 0.1 кг</div>
+                </div>
+                <div class="formGroup">
+                    <label>Дата хранения *</label>
+                    <input type="date" id="storageTime" required>
+                    <div class="errorText">Выберите дату</div>
+                </div>
+                <button type="submit" class="btn">Добавить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="app.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
